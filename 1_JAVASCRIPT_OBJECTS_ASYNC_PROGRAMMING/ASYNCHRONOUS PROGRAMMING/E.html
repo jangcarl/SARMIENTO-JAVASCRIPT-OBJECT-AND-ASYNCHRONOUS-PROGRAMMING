@@ -1,0 +1,74 @@
+We first have an input field asking for the user’s name. Create a Promise that rejects if that input field is empty and
+is less than five characters, and resolves with the input being in uppercase format, greeting the user with “good day,
+<name of user here>!” on the DOM.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise - E</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            min-height: 30px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h2>II-E: Promise with Length Check & Uppercase</h2>
+    <input type="text" id="nameInput" placeholder="Enter your name (min 5 characters)">
+    <button onclick="submitName()">Submit</button>
+    <div id="result"></div>
+
+    <script>
+        // II-E: Promise that rejects if empty or less than 5 characters,
+        // resolves with UPPERCASE format
+        function submitName() {
+            const name = document.getElementById('nameInput').value;
+            const resultDiv = document.getElementById('result');
+            
+            const greetUser = new Promise((resolve, reject) => {
+                if (name.trim() === '') {
+                    reject('Name cannot be empty!');
+                } else if (name.length < 5) {
+                    reject('Name must be at least 5 characters long!');
+                } else {
+                    resolve(name.toUpperCase());
+                }
+            });
+            
+            greetUser
+                .then(userName => {
+                    resultDiv.className = 'success';
+                    resultDiv.textContent = `Good day, ${userName}!`;
+                })
+                .catch(error => {
+                    resultDiv.className = 'error';
+                    resultDiv.textContent = error;
+                });
+        }
+    </script>
+</body>
+</html>

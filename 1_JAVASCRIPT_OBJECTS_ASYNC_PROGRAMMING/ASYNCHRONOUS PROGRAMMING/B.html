@@ -1,0 +1,79 @@
+We first have an input field asking for the user’s name. Create a Promise that rejects if that input field is empty, and
+resolves after 5 seconds with the input, greeting the user with “good day, <name of user here>!” on the DOM.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise - B</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            min-height: 30px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .loading {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <h2>II-B: Promise with 5 Second Delay</h2>
+    <input type="text" id="nameInput" placeholder="Enter your name">
+    <button onclick="submitName()">Submit</button>
+    <div id="result"></div>
+
+    <script>
+        // II-B: Promise that resolves after 5 seconds
+        function submitName() {
+            const name = document.getElementById('nameInput').value;
+            const resultDiv = document.getElementById('result');
+            
+            const greetUser = new Promise((resolve, reject) => {
+                if (name.trim() === '') {
+                    reject('Name cannot be empty!');
+                } else {
+                    resultDiv.className = 'loading';
+                    resultDiv.textContent = 'Processing... Please wait 5 seconds...';
+                    
+                    setTimeout(() => {
+                        resolve(name);
+                    }, 5000);
+                }
+            });
+            
+            greetUser
+                .then(userName => {
+                    resultDiv.className = 'success';
+                    resultDiv.textContent = `Good day, ${userName}!`;
+                })
+                .catch(error => {
+                    resultDiv.className = 'error';
+                    resultDiv.textContent = error;
+                });
+        }
+    </script>
+</body>
+</html>

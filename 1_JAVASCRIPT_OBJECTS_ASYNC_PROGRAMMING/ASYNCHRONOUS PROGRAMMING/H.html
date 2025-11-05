@@ -1,0 +1,84 @@
+We first have an input field asking the user to input a number. Create a Promise that rejects if the inputted value is
+not an integer and resolves after 5 seconds with the integer input being cubed, printing the string “<number inputted>
+    is <cubed number> when cubed” on the DOM.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise - H</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            min-height: 30px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .loading {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <h2>II-H: Promise with Number Cubed (5 Second Delay)</h2>
+    <input type="number" id="numberInput" placeholder="Enter a number">
+    <button onclick="submitNumber()">Submit</button>
+    <div id="result"></div>
+
+    <script>
+        // II-H: Promise that rejects if not integer,
+        // resolves after 5 seconds with cubed number
+        function submitNumber() {
+            const input = document.getElementById('numberInput').value;
+            const resultDiv = document.getElementById('result');
+            
+            const cubeNumber = new Promise((resolve, reject) => {
+                const num = Number(input);
+                
+                if (input.trim() === '' || isNaN(num) || !Number.isInteger(num)) {
+                    reject('Please enter a valid integer!');
+                } else {
+                    resultDiv.className = 'loading';
+                    resultDiv.textContent = 'Processing... Please wait 5 seconds...';
+                    
+                    setTimeout(() => {
+                        const cubed = num * num * num;
+                        resolve({ original: num, cubed: cubed });
+                    }, 5000);
+                }
+            });
+            
+            cubeNumber
+                .then(result => {
+                    resultDiv.className = 'success';
+                    resultDiv.textContent = `${result.original} is ${result.cubed} when cubed`;
+                })
+                .catch(error => {
+                    resultDiv.className = 'error';
+                    resultDiv.textContent = error;
+                });
+        }
+    </script>
+</body>
+</html>

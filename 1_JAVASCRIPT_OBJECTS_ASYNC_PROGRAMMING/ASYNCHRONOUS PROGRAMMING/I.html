@@ -1,0 +1,109 @@
+We first have an input field asking the user to input a number. Create a Promise that rejects if the inputted value is
+not between 1 and 10 and resolves by printing the string “Yes <number inputted> is between 1 and 10” on the DOM. If the
+    user fails three times to give a number between 1 and 10, we’ll just print “You already failed three times, so no
+    chances anymore”.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise - I</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            min-height: 30px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .warning {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        #attempts {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>II-I: Promise with Range Check (1-10)</h2>
+    <p>Enter a number between 1 and 10. You have 3 attempts.</p>
+    <input type="number" id="numberInput" placeholder="Enter a number">
+    <button onclick="submitNumber()" id="submitBtn">Submit</button>
+    <div id="attempts">Attempts remaining: 3</div>
+    <div id="result"></div>
+
+    <script>
+        // II-I: Promise that rejects if not between 1 and 10
+        // Allows 3 attempts
+        let attemptCount = 0;
+        const maxAttempts = 3;
+
+        function submitNumber() {
+            const input = document.getElementById('numberInput').value;
+            const resultDiv = document.getElementById('result');
+            const attemptsDiv = document.getElementById('attempts');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            const checkNumber = new Promise((resolve, reject) => {
+                const num = Number(input);
+                
+                if (attemptCount >= maxAttempts) {
+                    reject('max_attempts');
+                } else if (input.trim() === '' || isNaN(num)) {
+                    reject('Please enter a valid number!');
+                } else if (num < 1 || num > 10) {
+                    attemptCount++;
+                    reject(`Number must be between 1 and 10! (Attempt ${attemptCount}/${maxAttempts})`);
+                } else {
+                    resolve(num);
+                }
+            });
+            
+            checkNumber
+                .then(num => {
+                    resultDiv.className = 'success';
+                    resultDiv.textContent = `Yes ${num} is between 1 and 10`;
+                    submitBtn.disabled = true;
+                    attemptsDiv.textContent = 'Success!';
+                })
+                .catch(error => {
+                    if (error === 'max_attempts') {
+                        resultDiv.className = 'warning';
+                        resultDiv.textContent = 'You already failed three times, so no chances anymore';
+                        submitBtn.disabled = true;
+                        attemptsDiv.textContent = 'No attempts remaining';
+                    } else {
+                        resultDiv.className = 'error';
+                        resultDiv.textContent = error;
+                        attemptsDiv.textContent = `Attempts remaining: ${maxAttempts - attemptCount}`;
+                        
+                        if (attemptCount >= maxAttempts) {
+                            submitBtn.disabled = true;
+                        }
+                    }
+                });
+        }
+    </script>
+</body>
+</html>

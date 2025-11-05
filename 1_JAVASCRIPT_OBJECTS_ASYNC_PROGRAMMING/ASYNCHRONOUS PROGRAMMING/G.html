@@ -1,0 +1,75 @@
+We first have an input field asking the user to input a number. Create a Promise that rejects if the inputted value is
+not an integer and resolves with the integer input being squared, printing the string “<number inputted> is <squared
+        number> when doubled ” on the DOM.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise - G</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            min-height: 30px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h2>II-G: Promise with Number Squared</h2>
+    <input type="number" id="numberInput" placeholder="Enter a number">
+    <button onclick="submitNumber()">Submit</button>
+    <div id="result"></div>
+
+    <script>
+        // II-G: Promise that rejects if not integer,
+        // resolves with squared number
+        function submitNumber() {
+            const input = document.getElementById('numberInput').value;
+            const resultDiv = document.getElementById('result');
+            
+            const squareNumber = new Promise((resolve, reject) => {
+                const num = Number(input);
+                
+                if (input.trim() === '' || isNaN(num) || !Number.isInteger(num)) {
+                    reject('Please enter a valid integer!');
+                } else {
+                    const squared = num * num;
+                    resolve({ original: num, squared: squared });
+                }
+            });
+            
+            squareNumber
+                .then(result => {
+                    resultDiv.className = 'success';
+                    resultDiv.textContent = `${result.original} is ${result.squared} when squared`;
+                })
+                .catch(error => {
+                    resultDiv.className = 'error';
+                    resultDiv.textContent = error;
+                });
+        }
+    </script>
+</body>
+</html>
